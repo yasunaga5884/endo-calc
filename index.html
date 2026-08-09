@@ -289,7 +289,7 @@
       <div class="field"><label>身長 <span class="u">理想/補正体重用</span></label><div class="inp"><input id="e_ht" inputmode="decimal" placeholder="例 162"><span class="unit">cm</span></div></div>
       <div class="field"><label>尿アルブミン <span class="u">腎症病期用</span></label><div class="inp"><input id="e_alb" inputmode="decimal" placeholder="例 45"><span class="unit">mg/gCr</span></div></div>
       <div class="field full"><label>性別</label><div class="seg" id="e_sex"><button data-v="male" aria-pressed="true">男性</button><button data-v="female" aria-pressed="false">女性</button></div></div>
-      <div class="field full"><label>CCrに用いるCr <span class="u">酵素法補正</span></label><div class="seg" id="e_crmode"><button data-v="raw" aria-pressed="true">補正なし</button><button data-v="enz" aria-pressed="false">酵素法 +0.2</button></div></div>
+      <div class="field full"><label>CCrに用いるCr <span class="u">酵素法補正</span></label><div class="seg" id="e_crmode"><button data-v="raw" aria-pressed="false">補正なし</button><button data-v="enz" aria-pressed="true">酵素法 +0.2</button></div></div>
       <div class="field full"><label>CCrに用いる体重 <span class="u">理想・補正は身長が必要</span></label><div class="seg" id="e_wtmode"><button data-v="actual" aria-pressed="true">実測</button><button data-v="ideal" aria-pressed="false">理想(22×h²)</button><button data-v="adjusted" aria-pressed="false">補正(ABW)</button></div></div>
     </div>
     <div class="readout">
@@ -311,7 +311,7 @@
       <div class="chip none" id="e_neph_chip" style="margin-top:8px"><span class="dot"></span><span id="e_neph_stage">入力待ち</span></div>
       <div class="interp" id="e_neph_interp">eGFR と尿アルブミン値から病期を判定します(糖尿病性腎症合同委員会 2014年改訂)。</div>
     </div>
-    <div class="hint"><b>CCrの前提と注意:</b> Cockcroft-Gault式はJaffé法で測定したCrをもとに導出された式です。日本で標準の酵素法Crはこれより約0.2 mg/dL低く出るため、酵素法Crをそのまま代入すると<b>CCrは過大評価</b>になります。「酵素法 +0.2」はこの差を補う簡便法ですが、腎機能別用量調整を定める添付文書には補正なしのCCrを前提とするものもあるため、両方の値を併記しています。<b>体重</b>:実測体重は肥満例(おおむねBMI 25〜30以上)でCCrを過大評価します。理想体重=22×身長(m)²、補正体重(ABW)=理想体重+0.4×(実測−理想)で、実測が理想を下回る場合は実測をそのまま用います。18歳未満・妊娠中・るいそう・筋肉量が極端な症例、急性腎障害でCrが変動している状況では、いずれの推算式も信頼性が低下します。最終的な用量調整は添付文書と薬剤部に確認してください。</div>
+    <div class="hint"><b>CCrの前提と注意:</b> Cockcroft-Gault式はJaffé法で測定したCrをもとに導出された式です。日本で標準の酵素法Crはこれより約0.2 mg/dL低く出るため、酵素法Crをそのまま代入すると<b>CCrは過大評価</b>になります。「酵素法 +0.2」はこの差を補う簡便法で、<b>既定でこちらを表示</b>しています。ただし腎機能別用量調整を定める添付文書には補正なしのCCrを前提とするものもあるため、両方の値を併記しています。<b>体重</b>:実測体重は肥満例(おおむねBMI 25〜30以上)でCCrを過大評価します。理想体重=22×身長(m)²、補正体重(ABW)=理想体重+0.4×(実測−理想)で、実測が理想を下回る場合は実測をそのまま用います。18歳未満・妊娠中・るいそう・筋肉量が極端な症例、急性腎障害でCrが変動している状況では、いずれの推算式も信頼性が低下します。最終的な用量調整は添付文書と薬剤部に確認してください。</div>
   </section>
 
   <!-- Na CORRECTION -->
@@ -866,7 +866,8 @@
   // 原法にそのまま代入するとCCrは過大評価。+0.2補正値を併記する。
   // 体重は実測/理想(22×h²)/補正ABW=理想+0.4×(実測−理想)から選択。
   const E_AGE_MAX=120;
-  let eSex='male', eCrMode='raw', eWtMode='actual';
+  // 既定は酵素法+0.2補正あり(日本の測定法に合わせる)。#e_crmodeのaria-pressedと一致させること。
+  let eSex='male', eCrMode='enz', eWtMode='actual';
   document.querySelectorAll('#e_sex button').forEach(b=>b.addEventListener('click',()=>{
     eSex=b.dataset.v;
     document.querySelectorAll('#e_sex button').forEach(x=>x.setAttribute('aria-pressed','false'));
