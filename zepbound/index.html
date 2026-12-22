@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゼップバウンドの導入基準と投与週数</title>
+<meta name="claude:search" content="ゼップバウンド(チルゼパチド)の導入基準, 開始できる時期, 投与期間の上限を, 肥満症(最大72週)と閉塞性睡眠時無呼吸症候群(最大52週)で並べた早見表. 開始できるかを「はい・いいえ」で判定するフローチャート, 開始前の食事・運動療法から増量, 判定時期, 上限までの時間軸の図と, 要件の比較表, 心不全がある場合の扱い, 身長・体重・年齢・性別から療養計画書に書く減量目標・摂取エネルギー・運動量を計算する欄を載せた医療従事者向けの1ページ. 計画書の目安, 開始の判定, 要件と経過の3つのタブに分かれる. 2026年5月の最適使用推進ガイドラインに基づく.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="ゼップバウンドの開始判定, 投与期間の上限, 療養計画書に書く目安. 医療従事者向け.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6a66'/%3E%3Cpath d='M9 9h14L9 23h14' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<style>
+/* layout: 結論 → タブ(計画書の計算欄 | 判定のフローチャート | 時間軸の図 → 比較表 → 心不全 → 注意点) → 出典. 適応ごとに1色を全体で固定 */
+:root {
+  --bg: #f3f6f7;
+  --surface: #ffffff;
+  --ink: #17242b;
+  --muted: #53656e;
+  --line: #cfd9dd;
+  --ob: #0b6a66;
+  --ob-tint: #d5ebe8;
+  --os: #474c9e;
+  --os-tint: #e0e2f5;
+  --on-hue: #ffffff;
+  --display: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10191d;
+    --surface: #18242a;
+    --ink: #e5edf0;
+    --muted: #9fb1b9;
+    --line: #33454d;
+    --ob: #62c6bc;
+    --ob-tint: #1c403e;
+    --os: #a9aef3;
+    --os-tint: #2c3060;
+    --on-hue: #0e171b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10191d;
+  --surface: #18242a;
+  --ink: #e5edf0;
+  --muted: #9fb1b9;
+  --line: #33454d;
+  --ob: #62c6bc;
+  --ob-tint: #1c403e;
+  --os: #a9aef3;
+  --os-tint: #2c3060;
+  --on-hue: #0e171b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.75;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
+}
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.35; }
+h1 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); font-weight: 900; }
+h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 14px; }
+p { margin: 0; max-width: 42em; }
+.lead { margin-top: 12px; font-size: 1.1rem; }
+.meta { margin-top: 10px; color: var(--muted); font-size: .875rem; }
+.ob { color: var(--ob); }
+.os { color: var(--os); }
+.scroll {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.scroll:focus-visible, a:focus-visible { outline: 3px solid var(--os); outline-offset: 2px; }
+.chart { padding: 20px 16px 12px; }
+svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--body); }
+svg text { fill: var(--ink); font-size: 12px; }
+svg .name { font-size: 15px; font-weight: 700; }
+svg .name.n-ob { fill: var(--ob); }
+svg .name.n-os { fill: var(--os); }
+svg .hue { fill: var(--on-hue); font-weight: 700; font-size: 14px; }
+svg .dim { fill: var(--muted); }
+svg .pre { fill: none; stroke-dasharray: 4 3; stroke-width: 1.5; }
+svg .s-ob { stroke: var(--ob); }
+svg .s-os { stroke: var(--os); }
+svg .f-ob { fill: var(--ob); }
+svg .f-os { fill: var(--os); }
+svg .t-ob { fill: var(--ob-tint); stroke: var(--ob); }
+svg .t-os { fill: var(--os-tint); stroke: var(--os); }
+svg .axis { stroke: var(--line); }
+.note { margin-top: 10px; color: var(--muted); font-size: .875rem; }
+.sub { display: block; margin-top: 8px; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: .94rem; line-height: 1.65; }
+th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th { font-family: var(--display); font-size: 1.05rem; }
+thead .ob { border-bottom: 3px solid var(--ob); }
+thead .os { border-bottom: 3px solid var(--os); }
+tbody th { width: 9.5em; font-weight: 700; color: var(--muted); }
+thead th:first-child, tbody th { position: sticky; left: 0; background: var(--surface); }
+.limit { font-family: var(--display); font-size: 1.5rem; font-weight: 900; line-height: 1.3; }
+ul { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; max-width: 46em; }
+section > p + .scroll { margin-top: 16px; }
+h3 { font-size: 1rem; margin: 22px 0 8px; }
+a { color: var(--os); text-underline-offset: 3px; }
+footer { border-top: 1px solid var(--line); padding-top: 24px; font-size: .9rem; }
+footer p { margin-top: 12px; color: var(--muted); }
+/* 3つのタブ. スクリプトが動かないときは全部が縦に並ぶ */
+html { scroll-padding-top: 68px; }
+.tabs { position: sticky; top: 0; z-index: 2; display: flex; margin-bottom: 28px; background: var(--bg); border-bottom: 1px solid var(--muted); }
+.tabs button { flex: 1; min-height: 50px; padding: 6px 4px; font: inherit; line-height: 1.3; color: var(--muted); background: none; border: 0; border-bottom: 4px solid transparent; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+.tabs button:focus-visible { outline: 3px solid var(--os); outline-offset: -3px; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; }
+.panel + .panel { margin-top: 44px; }
+.js .panel { margin-top: 0; }
+.panel[hidden], .tabs[hidden] { display: none; }
+/* 判定のフローチャート. 下=はい, 右=いいえ. --cur は列の適応の色 */
+.flow { margin-top: 16px; padding: 20px; background: var(--surface); border: 1px solid var(--line); line-height: 1.55; }
+.flow ol, .flow ul { max-width: none; }
+.flow ol { list-style: none; margin: 0; padding: 0; gap: 0; display: flex; flex-direction: column; flex: 1; }
+.flow .step { display: grid; grid-template-columns: minmax(0, 1fr) 52px minmax(0, 150px); }
+.flow .q { align-content: center; padding: 10px 14px; border: 2px solid var(--cur); border-radius: 4px; background: var(--surface); }
+.flow .q b, .flow .ex b { display: block; }
+.flow .q small, .flow .ex small { display: block; margin-top: 3px; font-size: .84rem; color: var(--muted); }
+.flow .ex { align-self: center; padding: 8px 10px; border: 1px dashed var(--muted); border-radius: 4px; background: var(--bg); font-size: .9rem; }
+.flow .ex .alt { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--muted); }
+.flow .no, .flow .yes { position: relative; font-size: .84rem; font-weight: 700; }
+.flow .no { align-self: center; height: 44px; padding-left: 3px; color: var(--muted); line-height: 17px; white-space: nowrap; }
+.flow .no::before { content: ""; position: absolute; left: 0; right: 8px; top: 21px; border-top: 2px solid var(--muted); }
+.flow .no::after { content: ""; position: absolute; right: 0; top: 16px; border: 6px solid transparent; border-left: 9px solid var(--muted); border-right: 0; }
+.flow .yes { grid-column: 1; min-height: 38px; color: var(--cur); display: flex; align-items: center; padding-left: calc(50% + 12px); }
+.flow .yes::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 8px; border-left: 2px solid var(--cur); }
+.flow .yes::after { content: ""; position: absolute; left: calc(50% - 6px); bottom: 0; border: 6px solid transparent; border-top: 9px solid var(--cur); border-bottom: 0; }
+.flow .gate { --cur: var(--ink); }
+.flow .gate ul { margin-top: 4px; padding-left: 1.2em; gap: 0; font-size: .9rem; }
+.flow .fork { --cur: var(--ink); }
+.flow .lanes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.flow .lane { --cur: var(--ob); display: flex; flex-direction: column; }
+.flow .lane.l-os { --cur: var(--os); }
+.flow .lane h3 { margin: 0 0 12px; padding-bottom: 6px; font-family: var(--display); font-size: 1.15rem; color: var(--cur); border-bottom: 3px solid var(--cur); }
+.flow .step:last-child { flex: 1; grid-template-rows: auto 1fr; }
+.flow .go { padding: 12px 14px; border-radius: 4px; background: var(--cur); color: var(--on-hue); }
+.flow .go b { display: block; font-family: var(--display); font-size: 1.25rem; line-height: 1.4; }
+@media (min-width: 820px) {
+  .flow .gate { grid-template-columns: calc(50% - 210px) 420px 52px 104px; }
+  .flow .gate .q { grid-column: 2; }
+  /* 共通の枠から2列へ分かれる線 */
+  .flow .fork { height: 56px; padding: 0; display: block; }
+  .flow .fork::before { left: 50%; top: 0; bottom: auto; height: 28px; transform: translateX(-1px); }
+  .flow .fork::after { left: 25%; right: 25%; top: 28px; bottom: 0; border: 2px solid var(--cur); border-bottom: 0; }
+  .flow .fork span { position: absolute; left: calc(50% + 12px); top: 2px; }
+  .flow .lanes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .flow { padding: 14px 12px; }
+  .flow .step { grid-template-columns: minmax(0, 1fr) 42px minmax(0, 116px); }
+  .flow .q { padding: 9px 10px; }
+  .flow .ex { padding: 7px 8px; font-size: .84rem; }
+  .flow .gate { grid-template-columns: minmax(0, 1fr) 36px 88px; }
+  .flow .no { font-size: .8rem; padding-left: 0; }
+  .flow .fork { padding-left: calc(25% + 12px); }
+  .flow .fork::before { left: calc(25% - 1px); }
+  .flow .fork::after { left: calc(25% - 6px); }
+}
+/* 療養計画書の計算欄. --cur は選んだ適応の色 */
+.calc { --cur: var(--ob); --cur-tint: var(--ob-tint); margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--cur); }
+.calc[data-ind="os"] { --cur: var(--os); --cur-tint: var(--os-tint); }
+.calc form { padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px 16px; border-bottom: 1px solid var(--line); }
+.calc fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.calc legend, .calc label.f { display: block; padding: 0; margin-bottom: 6px; font-size: .875rem; font-weight: 700; color: var(--muted); }
+.calc .wide { grid-column: 1 / -1; }
+.calc input[type="text"] { width: 100%; height: 46px; padding: 0 12px; font: inherit; font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--bg); border: 1px solid var(--muted); border-radius: 4px; }
+.calc input[aria-invalid="true"] { border-width: 2px; border-style: dashed; }
+.seg { display: flex; }
+.seg label { flex: 1; position: relative; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg span { display: grid; place-items: center; min-height: 46px; padding: 4px 10px; border: 1px solid var(--muted); margin-left: -1px; text-align: center; line-height: 1.3; }
+.seg label:first-child span { margin-left: 0; border-radius: 4px 0 0 4px; }
+.seg label:last-child span { border-radius: 0 4px 4px 0; }
+.seg input:checked + span { background: var(--cur); border-color: var(--cur); color: var(--on-hue); font-weight: 700; }
+.seg input:disabled { cursor: not-allowed; }
+.seg input:disabled + span { color: var(--muted); border-style: dashed; }
+.calc input:focus-visible, .seg input:focus-visible + span, .calc button:focus-visible { outline: 3px solid var(--cur); outline-offset: 2px; }
+.calc .msg { padding: 14px 20px; max-width: none; font-weight: 700; }
+.calc .msg:empty { display: none; }
+.calc dl { margin: 0; padding: 6px 20px; }
+.calc dl > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 0 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.calc dl > div:last-child { border-bottom: 0; }
+.calc dt { font-weight: 700; color: var(--muted); font-size: .94rem; }
+.calc dd { margin: 0; }
+.calc .val { display: block; font-size: 1.2rem; font-weight: 700; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.calc .why { display: block; color: var(--muted); font-size: .875rem; }
+.calc .why:empty { display: none; }
+.draft { padding: 18px 20px 20px; background: var(--cur-tint); }
+.draft h3 { margin: 0 0 14px; }
+.draft form { padding: 0; border: 0; margin-bottom: 14px; }
+.draft pre { margin: 0; padding: 14px; background: var(--surface); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .94rem; }
+.draft button { margin-top: 12px; min-height: 46px; padding: 0 22px; font: inherit; font-weight: 700; color: var(--on-hue); background: var(--cur); border: 0; border-radius: 4px; cursor: pointer; }
+.calc [hidden] { display: none; }
+@media (max-width: 560px) {
+  main { padding-top: 28px; gap: 36px; }
+  tbody th { width: 7em; }
+  th, td { padding: 10px; }
+  .calc form { padding: 16px; grid-template-columns: 1fr 1fr; }
+  .calc dl { padding: 4px 16px; }
+  .calc dl > div { grid-template-columns: minmax(0, 1fr); }
+  .calc .msg { padding: 14px 16px; }
+  .draft { padding: 16px; }
+  .draft form { padding: 0; grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>ゼップバウンドの導入基準と投与週数</h1>
+  <p class="lead">投与の上限は, <strong class="ob">肥満症が最大72週</strong>, <strong class="os">閉塞性睡眠時無呼吸症候群(OSAS)が最大52週</strong>. 用量ごとの週数上限は定められていない.</p>
+  <p class="meta">最適使用推進ガイドライン 2026年5月版に基づく. 2026年12月22日更新. 医療従事者向け.</p>
+</header>
+
+<div class="views" id="views">
+<div class="tabs" role="tablist" aria-label="表示の切り替え" hidden>
+  <button type="button" role="tab" id="t-plan" aria-controls="plan">計画書の目安</button>
+  <button type="button" role="tab" id="t-check" aria-controls="check">開始の判定</button>
+  <button type="button" role="tab" id="t-detail" aria-controls="detail">要件と経過</button>
+</div>
+
+<div class="panel" id="plan" role="tabpanel" aria-labelledby="t-plan">
+<section aria-labelledby="h-plan">
+  <h2 id="h-plan">療養計画書に書く目安</h2>
+  <p>身長と体重から, 減量目標と摂取エネルギーを計算する. 入力した値は保存も送信もされない.</p>
+  <div class="calc" id="calc" data-ind="ob">
+    <form id="f-in" autocomplete="off">
+      <fieldset class="wide">
+        <legend>適応</legend>
+        <div class="seg">
+          <label><input type="radio" name="ind" value="ob" checked><span>肥満症</span></label>
+          <label><input type="radio" name="ind" value="os"><span>OSAS</span></label>
+        </div>
+      </fieldset>
+      <div><label class="f" for="i-h">身長(cm)</label><input type="text" inputmode="decimal" id="i-h"></div>
+      <div><label class="f" for="i-w">体重(kg)</label><input type="text" inputmode="decimal" id="i-w"></div>
+      <div><label class="f" for="i-a">年齢</label><input type="text" inputmode="numeric" id="i-a"></div>
+      <fieldset>
+        <legend>性別</legend>
+        <div class="seg">
+          <label><input type="radio" name="sex" value="m"><span>男性</span></label>
+          <label><input type="radio" name="sex" value="f"><span>女性</span></label>
+        </div>
+      </fieldset>
+      <div><label class="f" for="i-r">安静時代謝量(kcal)</label><input type="text" inputmode="numeric" id="i-r" aria-describedby="r-help"></div>
+      <p class="note wide" id="r-help" style="margin:0;max-width:none">安静時代謝量は任意. 体組成計などの測定値がなければ, 年齢と性別から推定する.</p>
+    </form>
+    <p class="msg" id="msg" role="status">身長と体重を入れると結果が出る.</p>
+    <div id="out" hidden>
+      <dl>
+        <div><dt>BMI</dt><dd><span class="val" id="o-bmi"></span><span class="why" id="w-bmi"></span></dd></div>
+        <div><dt>減量目標</dt><dd><span class="val" id="o-goal"></span><span class="why" id="w-goal"></span></dd></div>
+        <div><dt>摂取エネルギー<br>(体重から)</dt><dd><span class="val" id="o-ea"></span><span class="why" id="w-ea"></span></dd></div>
+        <div><dt>摂取エネルギー<br>(代謝量から)</dt><dd><span class="val" id="o-eb"></span><span class="why" id="w-eb"></span></dd></div>
+        <div><dt>栄養素の配分</dt><dd><span class="val" id="o-pfc"></span><span class="why" id="w-pfc"></span></dd></div>
+        <div><dt>運動</dt><dd><span class="val">1日30分以上, または週150分以上</span><span class="why">低〜中強度(楽である〜ややきつい)の有酸素運動. 30分は数回に分けてもよい</span></dd></div>
+        <div><dt>栄養指導</dt><dd><span class="val" id="o-nut"></span><span class="why" id="w-nut"></span></dd></div>
+      </dl>
+      <div class="draft">
+        <h3>計画書の文面</h3>
+        <form id="f-draft">
+          <fieldset>
+            <legend>減量目標</legend>
+            <div class="seg">
+              <label><input type="radio" name="rate" value="3"><span>3%</span></label>
+              <label><input type="radio" name="rate" value="5"><span>5%</span></label>
+              <label><input type="radio" name="rate" value="10"><span>10%</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>摂取エネルギー</legend>
+            <div class="seg">
+              <label><input type="radio" name="en" value="a" checked><span>体重から</span></label>
+              <label><input type="radio" name="en" value="b"><span>代謝量から</span></label>
+            </div>
+          </fieldset>
+        </form>
+        <pre id="draft" tabindex="0"></pre>
+        <button type="button" id="copy">文面をコピー</button>
+      </div>
+    </div>
+  </div>
+  <p class="note">摂取エネルギーは50 kcal単位で切り捨てて表示. 体重が重いほど2つの求め方の差は開く. 今の摂取量と離れすぎて守れそうにないときは, 今の摂取量から500 kcal減らす決め方もある.</p>
+  <p class="note">減量目標は肥満症診療ガイドライン2022の値. OSASに固有の減量率は確認できていないため, OSASでも同じ値を出している. 腎機能が低下している患者のたんぱく質量は個別に決める.</p>
+</section>
+
+</div>
+
+<div class="panel" id="check" role="tabpanel" aria-labelledby="t-check">
+<section aria-labelledby="h-flow">
+  <h2 id="h-flow">開始できるかの判定</h2>
+  <p>「はい」なら下へ, 「いいえ」なら右へ進む. 一番下まで進めれば開始できる.</p>
+  <div class="flow">
+    <div class="step gate">
+      <div class="q"><b>はじめに, 投与できない条件を確認する</b>
+        <ul>
+          <li>本剤の成分に対する過敏症の既往</li>
+          <li>1型糖尿病, 糖尿病性ケトアシドーシス, 糖尿病性昏睡・前昏睡</li>
+          <li>2型糖尿病で, 重症感染症や手術などの緊急時</li>
+          <li>妊娠中, または妊娠の可能性がある</li>
+          <li>マンジャロやほかのGLP-1受容体作動薬などを併用する</li>
+        </ul>
+      </div>
+      <div class="no">ある</div><div class="ex"><b>投与しない</b></div>
+    </div>
+    <div class="yes fork"><span>どれもない: <a href="#f-ob">肥満症</a>か<a href="#f-os">OSAS</a>へ</span></div>
+    <div class="lanes">
+      <div class="lane">
+        <h3 id="f-ob">肥満症で使う</h3>
+        <ol>
+          <li class="step"><div class="q"><b>高血圧・脂質異常症・2型糖尿病のどれかがある?</b><small>耐糖能異常(IGT)だけでは保険で使えない</small></div><div class="no">いいえ</div><div class="ex"><b>対象外</b></div><div class="yes">はい</div></li>
+          <li class="step"><div class="q"><b>BMI 35以上, またはBMI 27以上で健康障害が2つ以上ある?</b><small>上の3疾患も健康障害に数える. 全11項目は<a href="#n-hd">こちら</a></small></div><div class="no">いいえ</div><div class="ex"><b>対象外</b></div><div class="yes">はい</div></li>
+          <li class="step"><div class="q"><b>上の3疾患のどれかを薬で治療している?</b></div><div class="no">いいえ</div><div class="ex"><b>薬物療法を始めてから再検討</b></div><div class="yes">はい</div></li>
+          <li class="step"><div class="q"><b>自施設で食事・運動療法を6ヵ月以上行った?</b><small>管理栄養士の栄養指導を2ヵ月に1回以上</small></div><div class="no">いいえ</div><div class="ex"><b>6ヵ月以上行ってから再判定</b><a href="#h-plan">計画書の目安</a></div><div class="yes">はい</div></li>
+          <li class="step"><div class="q"><b>それでも効果が不十分?</b></div><div class="no">いいえ</div><div class="ex"><b>食事・運動療法を続ける</b></div><div class="yes">はい</div></li>
+        </ol>
+        <div class="go"><b>開始できる</b>2.5mg 週1回から. 維持量10mg, 最大72週</div>
+      </div>
+      <div class="lane l-os">
+        <h3 id="f-os">OSASで使う</h3>
+        <ol>
+          <li class="step"><div class="q"><b>中等症以上のOSASがある?</b><small>PSGでAHI 15以上, または簡易検査でREI 30以上</small></div><div class="no">いいえ</div><div class="ex"><b>対象外</b><small>簡易検査だけならPSGで確かめる</small></div><div class="yes">はい</div></li>
+          <li class="step"><div class="q"><b>BMI 27以上?</b><small>原則は30以上. 27以上30未満は必要性を慎重に判断</small></div><div class="no">いいえ</div><div class="ex"><b>対象外</b></div><div class="yes">はい</div></li>
+          <li class="step"><div class="q"><b>自施設で食事・運動療法を3ヵ月以上行った?</b><small>この間に管理栄養士の栄養指導を1回以上</small></div><div class="no">いいえ</div><div class="ex"><b>3ヵ月以上行ってから再判定</b><a href="#h-plan">計画書の目安</a><div class="alt"><b>例外</b>心不全などで早期開始が必要なら待たずに考慮できる. <a href="#h-hf">条件</a></div></div><div class="yes">はい</div></li>
+          <li class="step"><div class="q"><b>それでも減量が不十分?</b></div><div class="no">いいえ</div><div class="ex"><b>食事・運動療法を続ける</b></div><div class="yes">はい</div></li>
+        </ol>
+        <div class="go"><b>開始できる</b>2.5mg 週1回から. 維持量15mg, 最大52週</div>
+      </div>
+    </div>
+  </div>
+  <p class="note">施設と医師の要件(教育研修施設の認定, 専門医と管理栄養士の常勤など)は満たしている前提. 「簡易検査だけならPSGで確かめる」は2つの基準から補った文で, ガイドラインの記載ではない.</p>
+  <p class="note">最後まで進んでも必要性を慎重に判断する患者: 重度の胃腸障害, 膵炎の既往, 低血糖のおそれ(下垂体・副腎機能不全, 低栄養, 過度の飲酒など), 増殖糖尿病網膜症・糖尿病黄斑浮腫など, 腹部手術やイレウスの既往, 高齢者.</p>
+</section>
+
+</div>
+
+<div class="panel" id="detail" role="tabpanel" aria-labelledby="t-detail">
+<section aria-labelledby="h-time">
+  <h2 id="h-time">開始前から上限までの流れ</h2>
+  <div class="scroll chart" tabindex="0" role="region" aria-label="投与の流れの図">
+    <svg viewBox="0 0 828 244" role="img" aria-label="肥満症は食事・運動療法を6ヵ月以上行ってから開始し, 13週目から10mg, 3〜4ヵ月で判定, 最大72週. OSASは3ヵ月以上行ってから開始し, 21週目から15mg, 3〜4ヵ月で減量を判定, 6〜7ヵ月でPSG, 最大52週.">
+      <text class="name n-ob" x="20" y="18">肥満症</text>
+      <rect class="pre s-ob" x="20" y="28" width="208" height="36"/>
+      <text x="124" y="50" text-anchor="middle">食事・運動療法 6ヵ月以上</text>
+      <rect class="t-ob" x="228" y="28" width="32" height="36"/>
+      <rect class="t-ob" x="260" y="28" width="32" height="36"/>
+      <rect class="t-ob" x="292" y="28" width="32" height="36"/>
+      <rect class="f-ob" x="324" y="28" width="480" height="36"/>
+      <text x="244" y="50" text-anchor="middle">2.5</text>
+      <text x="276" y="50" text-anchor="middle">5</text>
+      <text x="308" y="50" text-anchor="middle">7.5</text>
+      <text class="hue" x="336" y="51">10mg(5〜15mgで調整可)</text>
+      <text class="hue" x="794" y="51" text-anchor="end">最大72週</text>
+      <rect class="f-ob" x="332" y="69" width="35" height="5"/>
+      <text x="367" y="91" text-anchor="end">3〜4ヵ月: 改善傾向を判定</text>
+
+      <text class="name n-os" x="124" y="126">OSAS</text>
+      <rect class="pre s-os" x="124" y="136" width="104" height="36"/>
+      <text x="176" y="158" text-anchor="middle">3ヵ月以上</text>
+      <rect class="t-os" x="228" y="136" width="32" height="36"/>
+      <rect class="t-os" x="260" y="136" width="32" height="36"/>
+      <rect class="t-os" x="292" y="136" width="32" height="36"/>
+      <rect class="t-os" x="324" y="136" width="32" height="36"/>
+      <rect class="t-os" x="356" y="136" width="32" height="36"/>
+      <rect class="f-os" x="388" y="136" width="256" height="36"/>
+      <text x="244" y="158" text-anchor="middle">2.5</text>
+      <text x="276" y="158" text-anchor="middle">5</text>
+      <text x="308" y="158" text-anchor="middle">7.5</text>
+      <text x="340" y="158" text-anchor="middle">10</text>
+      <text x="372" y="158" text-anchor="middle">12.5</text>
+      <text class="hue" x="400" y="159">15mg</text>
+      <text class="hue" x="634" y="159" text-anchor="end">最大52週</text>
+      <rect class="f-os" x="332" y="177" width="35" height="5"/>
+      <text x="367" y="199" text-anchor="end">3〜4ヵ月: 減量傾向を判定</text>
+      <rect class="f-os" x="436" y="177" width="35" height="5"/>
+      <text x="436" y="199">6〜7ヵ月: PSGで重症度を確認</text>
+
+      <line class="axis" x1="20" y1="214" x2="804" y2="214"/>
+      <text class="dim" x="20" y="234">6ヵ月前</text>
+      <text class="dim" x="124" y="234" text-anchor="middle">3ヵ月前</text>
+      <text class="dim" x="228" y="234" text-anchor="middle">開始</text>
+      <text class="dim" x="324" y="234" text-anchor="middle">12週</text>
+      <text class="dim" x="420" y="234" text-anchor="middle">24週</text>
+      <text class="dim" x="516" y="234" text-anchor="middle">36週</text>
+      <text class="dim" x="644" y="234" text-anchor="middle">52週</text>
+      <text class="dim" x="804" y="234" text-anchor="middle">72週</text>
+    </svg>
+  </div>
+  <p class="note">4週間隔で2.5mgずつ, 最短で増量した場合. 帯の数字はmg(週1回). 月で示された判定時期は週に換算した目安の位置.</p>
+</section>
+
+<section aria-labelledby="h-req">
+  <h2 id="h-req">要件の比較</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="要件の比較表">
+    <table>
+      <thead><tr><th scope="col">項目</th><th scope="col" class="ob">肥満症</th><th scope="col" class="os">OSAS</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">投与上限</th><td><span class="limit ob">72週</span></td><td><span class="limit os">52週</span></td></tr>
+        <tr><th scope="row">BMIと病態</th><td>高血圧・脂質異常症・2型糖尿病のいずれか1つ以上があり, かつ次のどちらか.<br>① BMI 27以上で, 肥満に関連する健康障害が2つ以上<br>② BMI 35以上<span class="sub">添付文書は2026年5月から「耐糖能障害(2型糖尿病, 耐糖能異常等)」に拡大. ただし保険給付は従前どおり上の3疾患がある場合に限る(保医発0518第2号)</span></td><td>中等症以上(PSGでAHI 15以上, または簡易検査でREI 30以上)かつBMI 27以上.<br>原則はBMI 30以上. 27以上30未満は必要性を慎重に判断</td></tr>
+        <tr><th scope="row">併存疾患の治療</th><td>高血圧・脂質異常症・2型糖尿病の1つ以上に薬物療法を実施中</td><td>規定なし</td></tr>
+        <tr><th scope="row">開始できる時期</th><td>自施設で食事・運動療法を<strong>6ヵ月以上</strong>行い, 効果不十分</td><td>自施設で食事・運動療法を<strong>3ヵ月以上</strong>行い, 減量不十分<br>(心不全などの例外は下記)</td></tr>
+        <tr><th scope="row">開始前の栄養指導</th><td>2ヵ月に1回以上</td><td>期間中に最低1回</td></tr>
+        <tr><th scope="row">投与中の栄養指導</th><td>2ヵ月に1回以上</td><td>2ヵ月に1回以上</td></tr>
+        <tr><th scope="row">維持量</th><td>10mg(5〜15mgで調整可)</td><td>15mg(忍容性がなければ10〜15mg)</td></tr>
+        <tr><th scope="row">3〜4ヵ月の判定</th><td>体重・血糖・血圧・脂質等に改善傾向がなければ中止</td><td>減量傾向がなければ中止</td></tr>
+        <tr><th scope="row">その後の判定</th><td>2〜3ヵ月に1回以上確認し, 効果不十分なら中止を検討</td><td>2〜3ヵ月に1回以上, 減量効果を確認. 6〜7ヵ月を目安にPSGを行い, 改善傾向がなければ中止</td></tr>
+        <tr><th scope="row">早期終了</th><td>十分に減量できれば, 72週を待たず中止を考慮</td><td>AHIが十分に改善すれば, 52週を待たず中止を考慮</td></tr>
+        <tr><th scope="row">中止後の再投与</th><td>悪化時に, 食事・運動療法を原則6ヵ月以上行っても必要な場合</td><td>悪化時に, 食事・運動療法を原則3ヵ月以上行っても必要な場合</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">BMIの単位はkg/m², AHIとREIはイベント/時間. 再投与は, やむを得ない場合に限り, 両適応とも待機期間の短縮を検討できる.</p>
+  <p class="note" id="n-hd">肥満に関連する健康障害: 耐糖能障害, 脂質異常症, 高血圧, 高尿酸血症・痛風, 冠動脈疾患, 脳梗塞, 非アルコール性脂肪性肝疾患, 月経異常・不妊, 閉塞性睡眠時無呼吸症候群・肥満低換気症候群, 運動器疾患, 肥満関連腎臓病.</p>
+</section>
+
+<section aria-labelledby="h-hf">
+  <h2 id="h-hf">心不全がある場合</h2>
+  <p>OSASで使う場合に限り, 3ヵ月の食事・運動療法を待たずに開始を考慮できる. 投与上限は52週のまま. 心不全だけでは適応にならない.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="心不全がある場合の比較表">
+    <table>
+      <thead><tr><th scope="col">項目</th><th scope="col" class="ob">肥満症+心不全</th><th scope="col" class="os">OSAS+心不全</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">開始時期</th><td>緩和なし. 6ヵ月以上の食事・運動療法が必要</td><td>早期開始が必要と判断され, 投与中の食事・運動療法を適切に実施できる患者では, 3ヵ月以上の要件を満たさなくてもよい</td></tr>
+        <tr><th scope="row">そのほかの要件</th><td>通常どおり</td><td>通常どおり(AHIまたはREI, BMI)</td></tr>
+        <tr><th scope="row">心不全の位置づけ</th><td>健康障害の11項目に含まれない(冠動脈疾患は含まれる)</td><td>早期開始を考慮できる病態として明記</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">CPAPでも覚醒時の肺胞低換気が改善しない肥満低換気症候群も, OSASでは同じ扱い.</p>
+  <h3>ガイドラインに書かれていない点</h3>
+  <ul>
+    <li>HFpEFとHFrEFの別, NYHA分類, BNP値の指定はない. 早期開始が必要と判断した理由を診療録に残しておく.</li>
+    <li>開始前の「最低1回」の栄養指導まで免除されるかは読み取れない. 開始前に1回入れておくのが安全.</li>
+  </ul>
+  <h3>増量期の観察</h3>
+  <p>ガイドラインは, 下痢・嘔吐による脱水からの急性腎障害と, 血圧低下に注意を求めている. 利尿薬やSGLT2阻害薬の併用例ではリスクが重なるため, 体重・血圧・腎機能を見ながら利尿薬の減量を検討する(併用薬についてはガイドライン外の補足).</p>
+</section>
+
+<section aria-labelledby="h-trap">
+  <h2 id="h-trap">間違えやすい点</h2>
+  <ul>
+    <li>BMI 35以上でも, 高血圧・脂質異常症・2型糖尿病のどれもなければ肥満症の対象外.</li>
+    <li>耐糖能異常(IGT)は, 2026年5月の効能変更で添付文書上は必須の疾患(耐糖能障害)に入ったが, 保険給付は高血圧・脂質異常症・2型糖尿病がある場合に限られる. IGTだけでは保険では使えない. 健康障害の数には従来どおり入る.</li>
+    <li>OSASの処方には, 循環器・呼吸器・耳鼻咽喉科のいずれかの専門医と, 内分泌・糖尿病のいずれかの専門医の両方の関与が必要(他施設との連携可).</li>
+  </ul>
+</section>
+
+</div>
+</div>
+
+<footer>
+  <h2>出典</h2>
+  <ul>
+    <li><a href="https://www.pmda.go.jp/files/000280607.pdf">最適使用推進ガイドライン チルゼパチド 肥満症(2026年5月改訂)</a> 本文p.2, 20〜25. 基礎代謝量の推算式と「×1.3−500 kcal」は本文p.10(臨床試験での食事療法)</li>
+    <li><a href="https://www.neurology-jp.org/news/pdf/news_20260527_02_02.pdf">医薬薬審発0518第2号, 同ガイドライン 閉塞性睡眠時無呼吸症候群(2026年5月)</a> 本文p.2, 11〜16</li>
+    <li><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530471_2499422G7022_1_06">ゼップバウンド電子添文 2026年9月改訂(第6版)</a> 4. 効能又は効果, 25. 保険給付上の注意</li>
+    <li><a href="https://kouseikyoku.mhlw.go.jp/kantoshinetsu/080525_004.pdf">保医発0518第2号(2026年5月18日) 効能・効果等の変更に伴う留意事項の一部改正等について</a></li>
+    <li><a href="https://www.nms.ac.jp/sh/jmanms/pdf/020040261.pdf">肥満症の食事療法(日医大医会誌 2024;20:261)</a> 肥満症診療ガイドライン2022の減量目標, 摂取エネルギー, 目標体重, 栄養素の配分</li>
+    <li><a href="https://www.nms.ac.jp/sh/jmanms/pdf/020040266.pdf">肥満症の運動療法(日医大医会誌 2024;20:266)</a> 同ガイドラインの運動量と強度</li>
+  </ul>
+  <p><a href="https://www.pmda.go.jp/review-services/drug-reviews/review-information/p-drugs/0028.html">PMDAの一覧</a>では, 2026年12月22日の時点で両適応とも2026年5月版が最新. レセプト摘要欄の記載事項は未確認.</p>
+  <p>個人がAIを使って作成した非公式の資料で, 所属施設, 学会, 製造販売業者とは関係ない. 診断や処方の判断に代わるものではなく, 処方時は最新の電子添文とガイドラインの原文を確認すること.</p>
+</footer>
+</main>
+<script>
+// タブ. 他のタブの中へのリンク(#h-hf など)は, そのタブを開いてから飛ぶ
+(function () {
+  var views = document.getElementById("views"), bar = views.querySelector(".tabs");
+  var tabs = Array.prototype.slice.call(bar.querySelectorAll("button"));
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("aria-controls") === id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  function mark(id) { try { history.replaceState(null, "", "#" + id); } catch (err) { /* 埋め込み先で使えなくても表示には影響しない */ } }
+  function go(id) {
+    var el = id && document.getElementById(id), p = el && el.closest(".panel");
+    if (!p) return false;
+    show(p.id);
+    if (el === p) { if (views.getBoundingClientRect().top < 0) views.scrollIntoView(); }
+    else el.scrollIntoView();
+    return true;
+  }
+  document.documentElement.classList.add("js");
+  bar.hidden = false;
+  show("plan");
+  go(location.hash.slice(1));
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { var id = t.getAttribute("aria-controls"); go(id); mark(id); });
+    t.addEventListener("keydown", function (ev) {
+      var d = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      ev.preventDefault();
+      var next = tabs[(i + d + tabs.length) % tabs.length];
+      next.focus(); next.click();
+    });
+  });
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest('a[href^="#"]'), id = a && a.getAttribute("href").slice(1);
+    if (a && go(id)) { ev.preventDefault(); mark(id); }
+  });
+  addEventListener("hashchange", function () { go(location.hash.slice(1)); });
+})();
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var picked = function (name) { var e = document.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : ""; };
+  var rateTouched = false, lastSevere = null;
+
+  // 全角の数字や「。」が混じっても読む. 空欄はnull, 読めない・範囲外はNaN
+  function read(id, min, max) {
+    var s = $(id).value.normalize("NFKC").replace(/[,、。]/g, ".").trim();
+    var v = s === "" ? null : /^\d+(\.\d+)?$/.test(s) ? parseFloat(s) : NaN;
+    if (v !== null && !(v >= min && v <= max)) v = NaN;
+    $(id).setAttribute("aria-invalid", v !== v ? "true" : "false");
+    return v;
+  }
+  var cut1 = function (x) { return (Math.floor(x * 10 + 1e-6) / 10).toFixed(1); };
+  var cut50 = function (x) { return Math.floor(x / 50 + 1e-9) * 50; };
+  var n = function (x) { return Math.round(x).toLocaleString("en-US"); };
+
+  // 最適使用推進ガイドライン 本文p.10 の基礎代謝量の推算式(実体重)
+  function bmr(sex, age, w) {
+    var t = sex === "m"
+      ? [[15.057, 692.2], [11.472, 873.1], [11.711, 587.7]]
+      : [[14.818, 486.6], [8.126, 845.6], [9.082, 658.5]];
+    var c = t[age <= 30 ? 0 : age <= 60 ? 1 : 2];
+    return c[0] * w + c[1];
+  }
+
+  function update() {
+    var ind = picked("ind"), sex = picked("sex");
+    $("calc").dataset.ind = ind;
+    var h = read("i-h", 120, 220), w = read("i-w", 30, 350), age = read("i-a", 18, 110), rmr = read("i-r", 500, 5000);
+    var bad = [];
+    if (h !== h) bad.push("身長は120〜220 cm");
+    if (w !== w) bad.push("体重は30〜350 kg");
+    if (age !== age) bad.push("年齢は18〜110歳");
+    if (rmr !== rmr) bad.push("安静時代謝量は500〜5,000 kcal");
+    var msg = $("msg"), out = $("out");
+    if (bad.length || !h || !w) {
+      msg.textContent = bad.length ? bad.join(", ") + "の範囲で入れる." : "身長と体重を入れると結果が出る.";
+      out.hidden = true;
+      return;
+    }
+    var m2 = (h / 100) * (h / 100), bmi = w / m2 + 1e-9;
+    if (bmi < 25) {
+      msg.textContent = "BMI " + cut1(bmi) + ". 25未満のため減量目標は計算しない.";
+      out.hidden = true;
+      return;
+    }
+    msg.textContent = bmi < 27 ? "BMI 27未満のため, ゼップバウンドの対象外. 下の値は食事・運動療法の目安." : "";
+    out.hidden = false;
+    var severe = bmi >= 35;
+
+    $("o-bmi").textContent = cut1(bmi);
+    $("w-bmi").textContent = bmi < 27 ? "" : ind === "ob"
+      ? (severe ? "35以上. 健康障害の数は問わないが, 高血圧・脂質異常症・2型糖尿病のいずれかは必要" : "27以上35未満. 肥満に関連する健康障害が2つ以上必要")
+      : (bmi < 30 ? "27以上30未満. 原則はBMI 30以上で, 必要性を慎重に判断" : "BMIの要件を満たす");
+
+    // BMI 35をまたいだら, 手で選んだ減量率を捨てて初期値へ戻す(前の患者の選択を持ち越さない)
+    if (severe !== lastSevere) { rateTouched = false; lastSevere = severe; }
+    if (!rateTouched) document.querySelector('input[name="rate"][value="' + (severe ? 5 : 3) + '"]').checked = true;
+    document.querySelector('input[name="rate"][value="3"]').disabled = severe;
+    var goal = function (p) { return cut1(w * (1 - p / 100)); };
+    $("o-goal").textContent = severe
+      ? "5〜10%減: " + goal(5) + "〜" + goal(10) + " kg"
+      : "3%以上減: " + goal(3) + " kg以下";
+    $("w-goal").textContent = severe
+      ? "高度肥満症の目標. 3〜6ヵ月ごとに効果を見て見直す"
+      : "3〜6ヵ月での目標. 5%減なら" + goal(5) + " kg, 10%減なら" + goal(10) + " kg";
+
+    // 体重から: BMI 22の体重(65歳以上は22〜25)に25 kcal, BMI 35以上は20〜25 kcal
+    var old = age !== null && age >= 65;
+    var wLo = 22 * m2, wHi = (old ? 25 : 22) * m2;
+    var aLo = cut50((severe ? 20 : 25) * wLo), aHi = cut50(25 * wHi);
+    var aText = (aLo === aHi ? n(aHi) : n(aLo) + "〜" + n(aHi)) + " kcal";
+    $("o-ea").textContent = aText + "/日以下";
+    $("w-ea").textContent = (severe ? "20〜25" : "25") + " kcal × "
+      + (old ? wLo.toFixed(1) + "〜" + wHi.toFixed(1) + " kg(65歳以上: BMI 22〜25の体重)" : wLo.toFixed(1) + " kg(BMI 22の体重)")
+      + (age === null ? ". 65歳以上は年齢を入れると幅で出る" : "");
+
+    // 代謝量から: 安静時(基礎)代謝量 × 1.3 − 500
+    var base = rmr !== null ? rmr : (age !== null && sex) ? bmr(sex, age, w) : null;
+    var b = base === null ? null : base * 1.3 - 500, bText = b === null ? "" : n(cut50(b)) + " kcal";
+    $("o-eb").textContent = b === null ? "年齢と性別を入れると出る" : bText + "/日";
+    $("w-eb").textContent = b === null ? "" : (rmr !== null ? "測定値 " : "推定値 ") + n(base) + " kcal × 1.3 − 500 = " + n(Math.floor(b)) + " kcal";
+
+    var enB = document.querySelector('input[name="en"][value="b"]');
+    enB.disabled = b === null;
+    if (b === null && enB.checked) document.querySelector('input[name="en"][value="a"]').checked = true;
+    var useB = enB.checked;
+    var e = useB ? cut50(b) : aHi;
+    var g = function (lo, hi, k) { return n(e * lo / k) + "〜" + n(e * hi / k) + " g"; };
+    $("o-pfc").textContent = "炭水化物50〜65%, たんぱく質13〜20%, 脂質20〜30%";
+    $("w-pfc").textContent = n(e) + " kcalなら, 炭水化物" + g(.5, .65, 4) + ", たんぱく質" + g(.13, .2, 4) + ", 脂質" + g(.2, .3, 9)
+      + ((useB ? e : aLo) <= 1000 ? ". 1,000 kcal/日以下ではたんぱく質・ビタミン・ミネラルが不足しやすく, フォーミュラ食の併用を検討する" : "");
+
+    $("o-nut").textContent = ind === "ob" ? "2ヵ月に1回以上" : "開始前に1回以上, 投与中は2ヵ月に1回以上";
+    $("w-nut").textContent = ind === "ob" ? "開始前の6ヵ月以上と投与中の両方" : "開始前の食事・運動療法は3ヵ月以上";
+
+    var p = +picked("rate"), gw = goal(p);
+    $("draft").textContent = [
+      "【現在】身長" + h.toFixed(1) + " cm, 体重" + w.toFixed(1) + " kg, BMI " + cut1(bmi),
+      "【減量目標】" + (!severe && p === 3 ? "3〜6ヵ月で" : "") + p + "%以上(" + (w - gw).toFixed(1) + " kg)減量し, " + gw + " kg以下にする",
+      "【食事】1日" + (useB ? bText + "を目安" : aText + "以下") + ". 炭水化物50〜65%, たんぱく質13〜20%, 脂質20〜30%",
+      "【運動】低〜中強度の有酸素運動(ウォーキングなど)を週150分以上(例: 1回30分を週5日)",
+      "【栄養指導】" + (ind === "ob" ? "2ヵ月に1回以上" : "開始前に1回以上, 投与中は2ヵ月に1回以上"),
+      "【期間】食事・運動療法を" + (ind === "ob" ? "6" : "3") + "ヵ月以上行い, 効果が不十分なら薬物療法を検討する. 投与は最大" + (ind === "ob" ? "72" : "52") + "週"
+    ].join("\n");
+    $("copy").textContent = "文面をコピー";
+  }
+
+  $("copy").addEventListener("click", function () {
+    var btn = this, pre = $("draft");
+    var select = function () {
+      var r = document.createRange(), s = getSelection();
+      r.selectNodeContents(pre); s.removeAllRanges(); s.addRange(r);
+    };
+    var fallback = function () {
+      select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      btn.textContent = ok ? "コピーした" : "文面を選択した. コピー操作をする";
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pre.textContent).then(function () { btn.textContent = "コピーした"; }, fallback);
+    } else fallback();
+  });
+  // changeはinputの後に来るので, 再計算より先に印を付けるためinputで受ける
+  document.querySelectorAll('input[name="rate"]').forEach(function (r) { r.addEventListener("input", function () { rateTouched = true; }); });
+  document.querySelectorAll("#calc form").forEach(function (f) { f.addEventListener("submit", function (ev) { ev.preventDefault(); }); });
+  $("calc").addEventListener("input", update);
+  $("calc").addEventListener("change", update);
+  update();
+})();
+</script>
+</body>
+</html>
