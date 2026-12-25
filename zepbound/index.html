@@ -186,6 +186,10 @@ html { scroll-padding-top: 68px; }
 .calc legend, .calc label.f { display: block; padding: 0; margin-bottom: 6px; font-size: .875rem; font-weight: 700; color: var(--muted); }
 .calc .wide { grid-column: 1 / -1; }
 .calc input[type="text"] { width: 100%; height: 46px; padding: 0 12px; font: inherit; font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--bg); border: 1px solid var(--muted); border-radius: 4px; }
+.calc input[type="date"] { display: block; -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: 46px; padding: 0 12px; font: inherit; font-size: 1.05rem; text-align: left; color: var(--ink); background: var(--bg); border: 1px solid var(--muted); border-radius: 4px; }
+.calc input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+#dates { --cur: var(--ink); }
+#dates form { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .calc input[aria-invalid="true"] { border-width: 2px; border-style: dashed; }
 .seg { display: flex; }
 .seg label { flex: 1; position: relative; }
@@ -231,7 +235,7 @@ html { scroll-padding-top: 68px; }
 <header>
   <h1>ゼップバウンドの導入基準と投与週数</h1>
   <p class="lead">投与の上限は, <strong class="ob">肥満症が最大72週</strong>, <strong class="os">閉塞性睡眠時無呼吸症候群(OSAS)が最大52週</strong>. 用量ごとの週数上限は定められていない.</p>
-  <p class="meta">最適使用推進ガイドライン 2026年5月版に基づく. 2026年12月22日更新. 医療従事者向け.</p>
+  <p class="meta">最適使用推進ガイドライン 2026年5月版に基づく. 2026年12月25日更新. 医療従事者向け.</p>
 </header>
 
 <div class="views" id="views">
@@ -242,6 +246,23 @@ html { scroll-padding-top: 68px; }
 </div>
 
 <div class="panel" id="plan" role="tabpanel" aria-labelledby="t-plan">
+<section aria-labelledby="h-dates">
+  <h2 id="h-dates">開始可能日と終了日</h2>
+  <p>初診日に食事・運動療法を始めたとして計算する. 入力した日付は保存も送信もされない.</p>
+  <div class="calc" id="dates">
+    <form id="f-dates" autocomplete="off">
+      <div><label class="f" for="d-first">初診日</label><input type="date" id="d-first" min="2000-01-01" max="2099-12-31"></div>
+      <div><label class="f" for="d-start">実際の投与開始日(任意)</label><input type="date" id="d-start" min="2000-01-01" max="2099-12-31"></div>
+    </form>
+    <p class="msg" id="d-msg" role="status">初診日を入れると結果が出る.</p>
+    <dl id="d-out" hidden>
+      <div><dt>肥満症</dt><dd><span class="val ob" id="d-ob-s"></span><span class="val ob" id="d-ob-e"></span><span class="why" id="d-ob-w"></span></dd></div>
+      <div><dt>OSAS</dt><dd><span class="val os" id="d-os-s"></span><span class="val os" id="d-os-e"></span><span class="why" id="d-os-w"></span></dd></div>
+    </dl>
+  </div>
+  <p class="note">開始可能日は食事・運動療法の期間(肥満症6ヵ月, OSAS 3ヵ月)だけで決めた最短の日. 栄養指導の回数や効果不十分などの要件は<a href="#h-flow">開始の判定</a>で確かめる. 終了日は開始日を1日目とした満72週・満52週の最終日で, 投与開始日が空欄なら最短で始めた場合の日付.</p>
+</section>
+
 <section aria-labelledby="h-plan">
   <h2 id="h-plan">療養計画書に書く目安</h2>
   <p>身長と体重から, 減量目標と摂取エネルギーを計算する. 入力した値は保存も送信もされない.</p>
@@ -485,6 +506,51 @@ html { scroll-padding-top: 68px; }
 </footer>
 </main>
 <script>
+// 初診日 → 開始可能日と終了日
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var DAY = 86400000;
+  // 空欄はnull, 入力途中や範囲外はNaN
+  function read(id) {
+    var el = $(id), m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(el.value);
+    var v = m ? Date.UTC(+m[1], m[2] - 1, +m[3]) : el.validity.badInput ? NaN : null;
+    if (m && (+m[1] < 2000 || +m[1] > 2099)) v = NaN;
+    el.setAttribute("aria-invalid", v !== v ? "true" : "false");
+    return v;
+  }
+  // nヵ月後の同じ日. その日がない月は翌月1日(期間が足りなくならない側)
+  function addMonths(t, n) {
+    var d = new Date(t), y = d.getUTCFullYear(), mo = d.getUTCMonth() + n;
+    var last = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+    return d.getUTCDate() > last ? Date.UTC(y, mo + 1, 1) : Date.UTC(y, mo, d.getUTCDate());
+  }
+  function fmt(t) {
+    var d = new Date(t);
+    return d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月" + d.getUTCDate() + "日(" + "日月火水木金土".charAt(d.getUTCDay()) + ")";
+  }
+  function row(key, months, weeks, first, start) {
+    var can = first === null ? null : addMonths(first, months), from = start === null ? can : start;
+    $("d-" + key + "-s").textContent = can === null ? "開始 " + fmt(from) : "開始可能 " + fmt(can);
+    $("d-" + key + "-e").textContent = "終了 " + fmt(from + (weeks * 7 - 1) * DAY);
+    $("d-" + key + "-w").textContent = (start !== null && can !== null ? fmt(start) + "に開始した場合. " : "")
+      + "週1回で続けると最後の注射(" + weeks + "回目)は" + fmt(from + (weeks - 1) * 7 * DAY)
+      + (start !== null && can !== null && start < can
+        ? ". 投与開始日が開始可能日より早く, " + months + "ヵ月に足りない" + (key === "os" ? "(心不全などの例外に当たるか確認)" : "") : "");
+  }
+  function update() {
+    var first = read("d-first"), start = read("d-start");
+    var bad = first !== first || start !== start, none = first === null && start === null;
+    $("d-msg").textContent = bad ? "日付は2000〜2099年の範囲で入れる." : none ? "初診日を入れると結果が出る." : "";
+    $("d-out").hidden = bad || none;
+    if (bad || none) return;
+    row("ob", 6, 72, first, start);
+    row("os", 3, 52, first, start);
+  }
+  $("f-dates").addEventListener("submit", function (ev) { ev.preventDefault(); });
+  $("dates").addEventListener("input", update);
+  $("dates").addEventListener("change", update);
+  update();
+})();
 // タブ. 他のタブの中へのリンク(#h-hf など)は, そのタブを開いてから飛ぶ
 (function () {
   var views = document.getElementById("views"), bar = views.querySelector(".tabs");
